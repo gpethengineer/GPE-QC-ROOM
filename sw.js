@@ -1,5 +1,5 @@
 /* Service worker: เปิดแอปทันทีจาก cache (ออฟไลน์ได้) แล้วอัปเดตเงียบๆ เบื้องหลัง — __VER__ ถูกเปลี่ยนทุกครั้งที่ build */
-const V='gpeqc-20261216134412',CORE=['./','index.html','config.js','manifest.webmanifest','lib/pdf-lib.min.js','lib/qrcode.js','img/logo.png','img/icon-192.png'];
+const V='gpeqc-20261216141625',CORE=['./','index.html','config.js','manifest.webmanifest','lib/pdf-lib.min.js','lib/qrcode.js','img/logo.png','img/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{const had=(await caches.keys()).some(k=>k.startsWith('gpeqc-')&&k!==V);
  await Promise.all((await caches.keys()).filter(k=>k.startsWith('gpeqc-')&&k!==V).map(k=>caches.delete(k)));await self.clients.claim();
